@@ -1,275 +1,62 @@
-# iVeman Portfolio
+# iVeman
 
-**Built to Lead. Designed to Execute.**
+The portfolio of Veman Chippa: https://iveman99.github.io/iveman/
 
-This repository contains the official portfolio website for **Veman S Chippa**
-under the personal brand **iVeman**.
+A sheet of paper with a scribbled "What if?" (visitors can draw on it) folds into a
+paper plane as you scroll. At launch a swarm of 706 sheets, one for every book in the
+BookSense model, joins it and rebuilds itself into each project: a wall you can throw
+things at, 42 documents that turn their backs, a galaxy of books, a paper screen, an
+audience, a staircase. Then the plane lands and unfolds for the visitor's own idea.
 
-The website is designed as a futuristic systems interface, not a traditional
-resume page. It presents Veman as a systems-oriented builder working across
-data engineering, AI systems, cloud infrastructure, automation, product
-thinking, and execution.
+## Change something
 
-## Live Site
+There is no build step. Edit a file, commit, and GitHub Pages publishes it.
 
-After GitHub Pages is enabled, the site will be available at:
+| To change | Edit |
+|---|---|
+| Any text, link, job or project | `index.html` |
+| The 30-second version | the `<dialog id="brief">` in `index.html` |
+| The question the AI buttons ask | `question` in `js/main.js` |
+| The plain facts page that AI assistants read | `about.html` (update its date too) |
+| Colours, type and layout | `styles.css` |
+| The drawing on the sheet | `drawIdea` in `js/paper.js` |
+| How the sheet folds | `WEDGES` and `setFold` in `js/paper.js` |
+| The flight path and the sky | `layout` and `SKY` in `js/scene.js` |
+| The Enigma, PrivateGPT, BookSense and iCapture demos | `js/projects.js` |
+| The sketches for an idea, a mess and curiosity | `drawFounder`, `drawBusiness`, `drawTeam` in `js/paper.js` |
+| What the 706 sheets build | `FORMS` in `js/swarm.js`; any element with `data-form="name"` is a place they can fill |
 
-```text
-https://iveman99.github.io/iveman_portfolio_2/
-```
+A project section needs an `id`, a `data-name` for the menu on the right edge and
+a `data-alt` between .3 (blue sky) and 1 (space). The plane finds it by itself.
 
-## Brand Positioning
+## Send a personal link
 
-iVeman is built around one central idea:
+Add a company name to the address and the page greets that company, writes its name
+on the sheet and changes the ending to "What if ... and I built something?", with the name spelled out in paper across the sky
 
-> Systems create momentum. Execution creates trust.
+    https://iveman99.github.io/iveman/?to=Nvidia
+    https://iveman99.github.io/iveman/?to=Bank+of+America
 
-The website is designed to communicate:
+`#for-nvidia` works too. Names are limited to 28 letters, numbers and simple punctuation.
 
-- Technical depth
-- Builder mindset
-- Systems thinking
-- Execution capability
-- Future-focused leadership
-- Real project proof
+## Where the demos get their data
 
-It avoids the feel of a generic portfolio, agency template, or resume website.
-Instead, it behaves like the interface of an advanced operating system opening
-up different layers of capability.
+- **Enigma**: the six refusals are rules in the app, each covered in its `tests` folder.
+- **PrivateGPT**: roles from `ROLE_ACCESS_MAP` in the project's `retriever.py`, document counts from its `documents` folder.
+- **BookSense**: `data/books.json`, the four nearest books for each of 706 titles from the project's `similarity_scores.pkl`, plus a 3D map of the same table (t-SNE, so nearby usually means similar, not always).
+- **iCapture**: the sources the recorder really mixes, drawn in paper.
 
-## Site Architecture
-
-The website is a static frontend application built with:
-
-- `index.html` for semantic structure and content
-- `styles.css` for visual system, responsive layout, animation, and interface design
-- `script.js` for interaction, project switching, particle canvas, reveal effects, and command palette behavior
-
-No framework is required. The site can be hosted on GitHub Pages, Vercel,
-Netlify, or any static hosting service.
-
-## Page Structure
-
-### 1. Signal
-
-The opening slide introduces iVeman with a futuristic command-interface hero.
-
-It communicates:
-
-- Cloud engineering
-- AI systems
-- Product execution
-- Systems thinking
-- Immediate credibility signals
-
-Key elements:
-
-- Animated boot screen
-- Neural canvas background
-- Processing-field animation
-- Rotating capability cube
-- Proof chips
-- Futuristic side navigation
-
-### 2. Systems Identity
-
-This section explains how Veman thinks and operates.
-
-Core pillars:
-
-- Systems Thinker
-- Execution Focused
-- Systems Leader
-
-Each pillar includes proof chips and a custom animated visual:
-
-- Network diagram
-- Execution progress visual
-- Global systems orbit
-
-### 3. Featured Projects
-
-This is the proof layer of the website.
-
-Instead of showing many generic cards, it uses a focused project console with
-five flagship systems:
-
-- Enterprise AI Knowledge Assistant (PrivateGPT)
-- Enigma Tech Fest Platform
-- Leo Club Interactive Digital Docket
-- BookSenseAI
-- Ola Analytics Dashboard
-
-Each project includes:
-
-- Category
-- Description
-- Key highlights
-- Live demo link where available
-- GitHub link
-- Case study link
-
-The section also includes a **Build Archive** for additional projects,
-experiments, dashboards, automation workflows, AI applications, and
-infrastructure-focused systems.
-
-### 4. Execution Proof
-
-This section reframes education and experience as proof of evolution.
-
-It highlights:
-
-- B.Sc. Information Technology
-- Mumbai University
-- 9.57 CGPA
-- Master's in Data Science
-- Data Engineer role at Dhira
-- AI workflows
-- Data pipelines
-- Digital human interfaces
-- Previous Cloud Engineer Internship at Cloudstrats
-
-The goal of this section is to show that Veman is already building real systems,
-not just studying tools.
-
-### 5. Capability Stack
-
-This section avoids a basic skills list and instead presents capability layers.
-
-Capability layers:
-
-- Data Systems
-- AI Systems
-- Cloud Infrastructure
-- Product Engineering
-
-Each layer explains what Veman can build, supported by relevant technologies.
-
-The right side contains a system profile:
-
-- Operating Mode: High Agency
-- Decision Model: Systems First
-- Execution Style: Build -> Measure -> Improve
-- Primary Focus: AI + Data + Infrastructure
-- Current Mission: Build intelligent systems for real-world impact
-
-### 6. Access
-
-The final screen is designed as a communication channel, not a normal contact
-section.
-
-It communicates:
-
-> Let's build something that matters.
-
-Available actions:
-
-- Send Signal
-- LinkedIn
-- GitHub
-
-The ending includes:
-
-```text
-iVeman © 2026
-Engineering Systems. Building Momentum. Creating What's Next.
-```
-
-## Interaction System
-
-The site includes several lightweight interactions:
-
-- Boot progress animation
-- Neural particle canvas
-- Cursor-reactive particle movement
-- Reveal-on-scroll animations
-- Project tab switching
-- Command palette opened with `/`
-- Final-section particle density boost
-- Futuristic command-style buttons
-- Animated side navigation
-
-The animations are intentionally built without heavy libraries to keep the site
-static, portable, and performant.
-
-## Visual Direction
-
-The visual language is inspired by:
-
-- Iron Man / Jarvis-style interfaces
-- Advanced systems dashboards
-- AI command centers
-- Cybernetic operating systems
-- Premium developer tools
-- Futuristic product interfaces
-
-The design uses:
-
-- Neon green and cyan highlights
-- Dark grid-based backgrounds
-- Angled clipped panels
-- Command-style buttons
-- Animated scanning lines
-- Orbital systems
-- Data-processing visual layers
-
-## File Overview
-
-```text
-.
-├── index.html   # Website structure and all portfolio content
-├── styles.css   # Visual system, layout, responsiveness, and animations
-├── script.js    # Canvas, project console, command palette, and interactions
-└── README.md    # Project documentation
-```
-
-## Run Locally
-
-Open `index.html` directly in a browser, or run a simple static server:
+## Run it locally
 
 ```bash
-npx serve .
+python3 -m http.server 8000
 ```
 
-Then open the local URL shown in the terminal.
+Then open http://localhost:8000. Opening `index.html` directly won't work, because
+browsers block JavaScript modules from `file://`.
 
-## Deploy To GitHub Pages
+## Good to know
 
-1. Push the repository to GitHub.
-2. Open repository `Settings`.
-3. Go to `Pages`.
-4. Under `Build and deployment`, choose `Deploy from a branch`.
-5. Select branch `main`.
-6. Select folder `/root`.
-7. Save.
-
-GitHub will generate a live URL similar to:
-
-```text
-https://iveman99.github.io/iveman_portfolio_2/
-```
-
-## Customization Notes
-
-Most content can be updated directly in `index.html`.
-
-Project data for the interactive project console lives in `script.js` inside
-the `projects` array.
-
-Update these when adding new featured projects:
-
-- `category`
-- `title`
-- `description`
-- `highlights`
-- `links`
-
-## Contact
-
-**Veman S Chippa**  
-Brand: **iVeman**  
-Location: Mumbai, Maharashtra, India  
-Email: `info.veman99@gmail.com`  
-LinkedIn: <https://www.linkedin.com/in/veman-chippa/>  
-GitHub: <https://github.com/iVeman>
-
+- Without WebGL the page becomes a normal scrolling site. Idle motion is off for visitors who ask for reduced motion.
+- `vendor/three.min.js` is three.js 0.188 (MIT), cut down to the parts used here.
+- Fonts: Anybody, Instrument Sans and Reenie Beanie, all under the SIL Open Font License.
