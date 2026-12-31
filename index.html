@@ -22,7 +22,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231450ff' d='M30 3 2 14l9 4z'/%3E%3Cpath fill='%230a2a9e' d='M30 3 11 18l2 10 5-7z'/%3E%3Cpath fill='%233f74ff' d='M30 3 14 19l10 6z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"./js/scene.js":"./js/scene.js?v=4","./js/projects.js":"./js/projects.js?v=4","./js/paper.js":"./js/paper.js?v=4","./js/swarm.js":"./js/swarm.js?v=4"}}</script>
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body data-tone="desk">
 <a class="skip" href="#enigma">Skip to the work</a>
@@ -73,9 +74,9 @@
     <div class="wrap">
       <div class="sky flock" data-form="flock"></div>
       <div class="tabs" role="tablist" aria-label="What you came with">
-        <button type="button" role="tab" id="tab-founder" aria-controls="for-founder" data-lens="founder" aria-selected="true">You have an idea</button>
-        <button type="button" role="tab" id="tab-business" aria-controls="for-business" data-lens="business" aria-selected="false" tabindex="-1">You have a mess</button>
-        <button type="button" role="tab" id="tab-team" aria-controls="for-team" data-lens="team" aria-selected="false" tabindex="-1">You’re curious</button>
+        <button type="button" role="tab" id="tab-founder" aria-controls="for-founder" data-lens="founder" aria-selected="true"><span>You have </span>an idea</button>
+        <button type="button" role="tab" id="tab-business" aria-controls="for-business" data-lens="business" aria-selected="false" tabindex="-1"><span>You have </span>a mess</button>
+        <button type="button" role="tab" id="tab-team" aria-controls="for-team" data-lens="team" aria-selected="false" tabindex="-1"><span>You’re </span>curious</button>
       </div>
       <div class="lens" id="for-founder" role="tabpanel" aria-labelledby="tab-founder">
         <h2>Bring the scribble. I’ll bring the rest.</h2>
@@ -291,6 +292,6 @@
   </div>
 </dialog>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>

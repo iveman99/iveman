@@ -29,7 +29,8 @@ let shownStop = -1, lastY = 0;
 // The menu steps aside while you scroll down through the work, and returns when you scroll up.
 function menu(y) {
   if (Math.abs(y - lastY) < 6) return;
-  document.body.classList.toggle('reading', y > lastY && y > innerHeight * .4); lastY = y;
+  const down = y > lastY, deep = y > innerHeight * .4; lastY = y;
+  document.body.classList.toggle('reading', down && deep); document.body.classList.toggle('back', !down && deep);
 }
 addEventListener('scroll', () => menu(scrollY), { passive: true });
 function onScroll(y, alt) {

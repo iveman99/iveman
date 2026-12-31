@@ -12,6 +12,9 @@ audience, a staircase. Then the plane lands and unfolds for the visitor's own id
 
 There is no build step. Edit a file, commit, and GitHub Pages publishes it.
 
+If you change `styles.css` or anything in `js/`, raise every `?v=4` in `index.html` and
+`about.html` to the next number. Returning visitors then get the new files at once.
+
 | To change | Edit |
 |---|---|
 | Any text, link, job or project | `index.html` |
