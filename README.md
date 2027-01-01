@@ -12,7 +12,7 @@ audience that stands up, a staircase. Then the plane lands and unfolds for the v
 
 There is no build step. Edit a file, commit, and GitHub Pages publishes it.
 
-If you change `styles.css` or anything in `js/`, raise every `?v=5` in `index.html` and
+If you change `styles.css` or anything in `js/`, raise every `?v=6` in `index.html` and
 `about.html` to the next number. Returning visitors then get the new files at once.
 
 | To change | Edit |
@@ -27,6 +27,7 @@ If you change `styles.css` or anything in `js/`, raise every `?v=5` in `index.ht
 | The flight path and the sky | `layout` and `SKY` in `js/scene.js` |
 | The Enigma, PrivateGPT, BookSense and iCapture demos | `js/projects.js` |
 | The sketches for an idea, a mess and curiosity | `drawFounder`, `drawBusiness`, `drawTeam` in `js/paper.js` |
+| The audience in front of the photo | `ROWS` in `js/crowd.js` |
 | What the 706 sheets build | `FORMS` in `js/swarm.js`; any element with `data-form="name"` is a place they can fill |
 
 A project section needs an `id`, a `data-name` for the menu on the right edge and

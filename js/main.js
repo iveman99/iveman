@@ -1,5 +1,6 @@
 // Page behaviour: connects scrolling, the 3D scene, the demos, the note and the brief.
 import { createScene } from './scene.js';
+import { createCrowd } from './crowd.js';
 import { accessDemo, bookDemo, cheatDemo, recorderDemo } from './projects.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -53,14 +54,14 @@ function onScroll(y, alt) {
 }
 
 // ---- the mic: first he says what he does, then he asks the room a question, and it gets up
-const say1 = $('#say1'), say2 = $('#say2'); let handUp = false, swarm = null;
+const say1 = $('#say1'), say2 = $('#say2'), crowd = createCrowd($('#crowd'), { reduced }); let handUp = false, swarm = null;
 function speech(y) {
   const p = clamp((y - roomTop) / roomLen), a = 1 - ease((p - .3) / .1), b = ease((p - .42) / .1);
   for (const [el, o] of [[say1, a], [say2, b]]) { el.style.opacity = o; el.style.visibility = o > .01 ? 'visible' : 'hidden'; el.style.translate = reduced ? '' : `0 ${((1 - o) * (el === say1 ? -26 : 26)).toFixed(1)}px`; }
-  if (swarm) swarm.st.cheer = handUp ? 1 : ease((p - .5) / .42);
+  const up = handUp ? 1 : ease((p - .46) / .4); crowd.cheer = up; if (swarm) swarm.st.cheer = up;
 }
 $('#hand').addEventListener('click', () => {
-  handUp = true; swarm?.ovation(); $('#hand').hidden = true; $('#tell').hidden = false;
+  handUp = true; crowd.ovation(); swarm?.ovation(); $('#hand').hidden = true; $('#tell').hidden = false;
   $('#seen').textContent = 'I see you, front row.'; $('#tell').focus({ preventScroll: true });
 });
 
