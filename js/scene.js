@@ -181,12 +181,12 @@ export function createScene(canvas, { reduced }) {
         keys.push(k(s.a - vh * .5, -1.5, .2, S * .3, CRUISE, 4, .97), k(s.a, phone ? .5 : -.06, .84, S * .24, CRUISE, 4, 1), k(s.b, phone ? .6 : .1, .86, S * .24, CRUISE, 4, 1));
         return;
       }
-      if (s.id === 'room' && !phone) {
+      if (s.id === 'room') {
         // He throws it: the plane starts at his raised hand and leaves over the text.
         const r = me.getBoundingClientRect(), p = me.closest('.podium').getBoundingClientRect();
         const hx = (r.left + r.width * .82) / vw * 2 - 1, hy = 1 - (r.top - p.top + r.height * .02) / vh * 2;
-        keys.push(k(s.a - vh * .12, hx, hy, S * .3, CRUISE, 4, s.alt), k(s.a + (s.b - s.a) * .2, hx + .01, hy + .05, S * .3, CRUISE, 4, s.alt), k(s.a + (s.b - s.a) * .6, hx + .14, .8, S * .34, [[.8, .5, .1], [-.45, .75, .5]], 4, s.alt),
-          k(s.b, .62, .8, S * .36, [[.85, .3, -.3], [-.35, .8, .5]], 4, s.alt), k(s.b + vh * .3, 1.4, 1.1, S * .3, [[.85, .3, -.3], [-.35, .8, .5]], 4, s.alt + .01));
+        keys.push(k(s.a - vh * .12, hx, hy, S * .3, CRUISE, 4, s.alt), k(s.a + (s.b - s.a) * .08, hx + .01, hy + .05, S * .3, CRUISE, 4, s.alt), k(s.a + (s.b - s.a) * .2, hx + .14, .84, S * .34, [[.8, .5, .1], [-.45, .75, .5]], 4, s.alt),
+          k(s.a + (s.b - s.a) * .34, 1.5, 1.2, S * .36, [[.85, .3, -.3], [-.35, .8, .5]], 4, s.alt), k(s.b + vh * .3, 1.5, 1.1, S * .3, [[.85, .3, -.3], [-.35, .8, .5]], 4, s.alt + .01));
         return;
       }
       // Beside a section the plane waits off screen on one side; it only crosses in the gaps.

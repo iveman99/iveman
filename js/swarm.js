@@ -95,7 +95,7 @@ export function createSwarm(scene, camera, { reduced }) {
 
   const st = {                                   // what the page has told the swarm
     can: [1], hit: -1, map: null, pick: 0, near: [], yaw: .4, pitch: .25, spin: .12,
-    cam: true, mic: true, sys: false, lit: 1, tryAt: -9, tryX: 0, tryY: 0, word: ['WHAT IF?'],
+    cam: true, mic: true, sys: false, lit: 1, tryAt: -9, tryX: 0, tryY: 0, word: ['WHAT IF?'], cheer: 0, cheerAt: -9, you: 0,
   };
   let plusShape = null, wordShape = null, wordKey = '';
   const font = '"Anybody", "Arial Black", sans-serif';
@@ -182,11 +182,19 @@ export function createSwarm(scene, camera, { reduced }) {
       const k = i % 4, n = Math.floor(i / 4), cols = b.phone ? 16 : 22, c = n % cols, r = Math.floor(n / cols), sw = b.w * .46, y = -b.h + b.h * (.16 + k * .36);
       put(-b.w + b.w * .5 * (k + .5) + ((c + .5) / cols - .5) * sw, y + Math.sin(c * .5 + time * 1.2 + k) * .02, .7 - r * .3, sw / cols * .43, .13, 0, r % 2 ? WHITE : ICE, .08 + r * .05); turn(-1.12, 0, 0);
     },
-    // the audience
+    // The audience. st.cheer (0 to 1) brings people to their feet, starting nearest to him;
+    // st.cheerAt is the moment everybody throws their hands, and themselves, in the air.
     room(i, b) {
-      let j = 0, n = i, seats = 26; while (n >= seats) { n -= seats; j++; seats = 26 + j * 3; }
-      const z = 2.2 - j * 1.05, y = -HH * .8 + Math.sin(time * 1.7 + i * 1.7) * .02 * (1 + (i % 5 === 0) * 2);
-      put(((n + .5) / seats - .5) * (HH * aspect * 2.1 + j * 1.6), y, z, .085, .13, 0, i % 9 ? ICE : WHITE, .26 + j * .03); turn(-.18, .3 * Math.sin(i), 0);
+      let j = 0, n = i, per = b.phone ? 13 : 26, more = b.phone ? 2 : 3, seats = per; while (n >= seats) { n -= seats; j++; seats = per + j * more; }
+      const you = i === (b.phone ? 9 : 18), wide = HH * aspect * 2.1 + j * (b.phone ? .8 : 1.6), x = ((n + .5) / seats - .5 + (j % 2 ? .3 : 0) / seats) * wide;
+      const z = (b.phone ? 1.6 : 2.2) - j * (b.phone ? .5 : 1.05), from = Math.abs(x / (HH * aspect) + (b.phone ? 0 : .45)) * .28 + D[i] * .3 + j * .012;
+      let up = clamp((st.cheer * 1.75 - from) / .28); if (you) up = st.you; up = up * up * (3 - 2 * up);
+      const sway = Math.sin(time * 1.7 + i * 1.7) * .02, hop = up * Math.abs(Math.sin(time * (2.6 + B[i]) + i * 2.1)) * .07;
+      let y = -HH * (b.phone ? .9 : .86) + sway + up * (.2 + .16 * A[i]) + hop, rx = -.18, ry = .3 * Math.sin(i), rz = up * Math.sin(time * 3.2 + i) * .12, d = 0, fly = 0;
+      const t = time - st.cheerAt - Math.abs(x - 2) * .09 - B[i] * .35;
+      if (t > 0 && t < 2.4 && !you) { const h = t / 2.4; y += 4 * h * (1 - h) * (b.phone ? .7 + 1.5 * E[i] : 1.1 + 2.3 * E[i]); fly = Math.sin(h * Math.PI); rx += t * (3 + 4 * A[i]) * (1 - h); ry += h * TAU; d = Math.sin(h * Math.PI) * .9; }
+      const s = (1 + up * .22) * (b.phone ? .72 : 1), behindText = fly * (b.phone ? .3 : x > 0 ? .7 : .1);   // quieter where there are words to read
+      put(x, y, z, (you ? .12 : .085) * s, (you ? .19 : .13) * s, d, you ? RED : i % 9 && up < .5 ? ICE : WHITE, you ? 0 : Math.max(lerp(.34, .02, up) + j * .03, behindText)); turn(rx, ry, rz);
     },
     plusone(i, b) {
       plusShape ||= lettering(['+1'], '"Instrument Sans", sans-serif', 700, 'normal');
@@ -217,6 +225,7 @@ export function createSwarm(scene, camera, { reduced }) {
     screen(i) { pv.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).project(camera); return [(pv.x + 1) / 2 * innerWidth, (1 - pv.y) / 2 * innerHeight, pv.z]; },
     nearest(x, y, max = 26) { let best = -1, bd = max * max; for (let i = 0; i < N; i++) { const q = api.screen(i), d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < bd) { bd = d; best = i; } } return best; },
     throwAt(x, y) { if (reduced) return; st.tryAt = time; st.tryX = x; st.tryY = y; },
+    ovation() { st.you = 1; st.cheer = 1; if (!reduced) st.cheerAt = time; },
     refresh() { plusShape = null; wordKey = ''; },
     frame(dt, t, alt, planePos, mouse, vw, vh, launched, landing) {
       time = t; plane.copy(planePos); aspect = vw / vh; sky(alt, uSky.value);
@@ -225,13 +234,13 @@ export function createSwarm(scene, camera, { reduced }) {
         const r = e.getBoundingClientRect(); if (!r.width || r.bottom < -vh * .5 || r.top > vh * 1.5) continue;
         const d = Math.abs((r.top + r.bottom) / 2 - vh / 2) - (e === nowEl ? vh * .06 : 0); if (d < bd) { bd = d; best = e; rect = r; }
       }
-      const phone = vw / vh < .9, want = best && (phone && (best.dataset.form === 'stairs' || best.dataset.form === 'room') ? 'dust' : best.dataset.form);
+      const phone = vw / vh < .9, want = best && (phone && best.dataset.form === 'stairs' ? 'dust' : best.dataset.form);
       const next = best ? want : !launched ? 'hidden' : landing ? 'fall' : 'dust', same = best === nowEl && next === now;
       let cx = 0, cy = 0;
       if (rect) { cx = ((rect.left + rect.width / 2) / vw * 2 - 1) * HH * aspect; cy = (1 - (rect.top + rect.height / 2) / vh * 2) * HH; box.w = rect.width / vh * HH; box.h = rect.height / vh * HH; }
       else { box.w = HH * aspect; box.h = HH; }
       box.phone = vw / vh < .9;
-      const free = next === 'dust' || next === 'hidden' || next === 'fall' || next === 'room', gx = free ? 0 : cx, gy = free ? 0 : cy;
+      const free = next === 'dust' || next === 'hidden' || next === 'fall', gx = free ? 0 : cx, gy = free ? 0 : cy;
       const sx = same && !free ? cx - px : 0, sy = same && !free ? cy - py : 0;   // travel with the page
       now = next; nowEl = best; px = cx; py = cy;
       if (now === 'galaxy' && !reduced) st.yaw += dt * st.spin;
@@ -240,10 +249,10 @@ export function createSwarm(scene, camera, { reduced }) {
         o.hard = false; F(i, box);
         const j = i * 3, c = i * 4, k = reduced || o.hard ? 1 : 1 - Math.exp(-dt * (2.3 + 3.4 * E[i])), q = reduced ? 1 : 1 - Math.exp(-dt * 5);
         // docs and galaxy fall back to loose dust, which isn't tied to a place on the page
-        const loose = (now === 'docs' && i >= 42) || (now === 'galaxy' && !st.map); let X = o.x + (loose ? 0 : gx), Y = o.y + (loose ? 0 : gy), Z = o.z;
+        const loose = (now === 'docs' && i >= 42) || (now === 'galaxy' && !st.map); let X = o.x + (loose ? 0 : gx), Y = o.y + (loose ? 0 : now === 'room' ? gy * (1 - o.z / 12) : gy), Z = o.z;   // the audience has depth, so far rows move further to keep pace with the page
         if (push) { const dx = X - mx, dy = Y - my, d = Math.hypot(dx, dy) + .001; if (d < .85) { const f = (.85 - d) * .75; X += dx / d * f; Y += dy / d * f; Z += f * 1.3; } }
         if (now === 'word') { const dx = X - plane.x, dy = Y - plane.y, d = Math.hypot(dx, dy) + .001; if (d < 1.5) { const f = (1.5 - d) * .8; X += dx / d * f; Y += dy / d * f; Z += f * 1.6; } }
-        P[j] += loose ? 0 : sx; P[j + 1] += loose ? 0 : sy;
+        P[j] += loose ? 0 : sx; P[j + 1] += loose ? 0 : now === 'room' ? sy * (1 - P[j + 2] / 12) : sy;
         P[j] += (X - P[j]) * k; P[j + 1] += (Y - P[j + 1]) * k; P[j + 2] += (Z - P[j + 2]) * k;
         Rr[j] += (o.rx - Rr[j]) * k; Rr[j + 1] += (o.ry - Rr[j + 1]) * k; let dz = o.rz - Rr[j + 2]; dz -= Math.round(dz / TAU) * TAU; Rr[j + 2] += dz * k;
         S[j] += (o.w - S[j]) * q; S[j + 1] += (o.h - S[j + 1]) * q; S[j + 2] += (o.d - S[j + 2]) * q;

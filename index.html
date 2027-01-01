@@ -22,8 +22,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231450ff' d='M30 3 2 14l9 4z'/%3E%3Cpath fill='%230a2a9e' d='M30 3 11 18l2 10 5-7z'/%3E%3Cpath fill='%233f74ff' d='M30 3 14 19l10 6z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<script type="importmap">{"imports":{"./js/scene.js":"./js/scene.js?v=4","./js/projects.js":"./js/projects.js?v=4","./js/paper.js":"./js/paper.js?v=4","./js/swarm.js":"./js/swarm.js?v=4"}}</script>
-<link rel="stylesheet" href="styles.css?v=4">
+<script type="importmap">{"imports":{"./js/scene.js":"./js/scene.js?v=5","./js/projects.js":"./js/projects.js?v=5","./js/paper.js":"./js/paper.js?v=5","./js/swarm.js":"./js/swarm.js?v=5"}}</script>
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body data-tone="desk">
 <a class="skip" href="#enigma">Skip to the work</a>
@@ -110,7 +110,7 @@
       <div class="say">
         <h2>Enigma</h2>
         <p class="lead">A university techfest that runs on one site. Sign in, enter, pay, get your pass, walk in.</p>
-        <p>I built it, and I lead its technology and operations. The first edition drew nine colleges. The next one is on 16 January 2027.</p>
+        <p>I built it, from the first screen to the pass scan at the door. The first edition drew nine colleges. The second is set for 16 January 2027.</p>
         <p class="links"><a href="https://enigmaudcs.in" target="_blank" rel="noopener">Visit Enigma</a><a href="https://github.com/iveman99/enigma-event" target="_blank" rel="noopener">See how it’s made</a></p>
       </div>
       <div class="sky orbit" data-form="ring">
@@ -198,16 +198,19 @@
     </div>
   </section>
 
-  <section id="room" class="room" data-alt=".9" data-name="In the room">
+  <section id="room" class="room" data-alt=".9" data-name="The mic">
     <div class="podium" data-form="room">
-      <img id="me" src="images/veman-speaking.webp" width="828" height="560" alt="Veman speaking into a microphone with one hand raised">
+      <img id="me" src="images/veman-speaking.webp?v=5" width="828" height="560" alt="Veman speaking into a microphone with one hand raised">
       <div class="wrap">
-        <div class="talk">
-          <h2>And I can explain it to a room.</h2>
-          <p class="lead">Good products get used when someone wins people over. I run technology for Enigma’s 18-person team, and I’m secretary of the Leo Club of Bhiwandi.</p>
+        <div class="talk" id="say1">
+          <h2>Then I pick up the mic.</h2>
+          <p class="lead">Building it is half the work. The other half is a room full of people who can’t wait to use it.</p>
+        </div>
+        <div class="talk" id="say2">
+          <h2>Hands up if you have an idea you never built.</h2>
+          <p class="reply"><button class="btn" type="button" id="hand">My hand’s up</button> <a class="btn" id="tell" href="#write" hidden>Tell me the idea</a> <span class="result" id="seen" aria-live="polite"></span></p>
         </div>
       </div>
-      <p class="lectern"><span>Speaking at the Leo Club of Bhiwandi</span></p>
     </div>
   </section>
 
@@ -286,12 +289,12 @@
       <dt>BookSense</dt><dd>1.1 million ratings, turned into your next book.</dd>
       <dt>iCapture</dt><dd>A screen recorder that keeps everything on your computer.</dd>
     </dl>
-    <p>I speak, I lead teams, and I believe every experiment, failure and launch is a +1.</p>
+    <p>I build, I speak, and I believe every experiment, failure and launch is a +1.</p>
     <p class="contact"><a href="mailto:info.veman99@gmail.com">info.veman99@gmail.com</a></p>
     <div class="briefacts"><button type="button" class="btn" id="toWrite">Write to me</button><button type="button" class="btn quiet" id="close">Keep exploring</button></div>
   </div>
 </dialog>
 
-<script type="module" src="js/main.js?v=4"></script>
+<script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

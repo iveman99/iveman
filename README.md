@@ -6,13 +6,13 @@ A sheet of paper with a scribbled "What if?" (visitors can draw on it) folds int
 paper plane as you scroll. At launch a swarm of 706 sheets, one for every book in the
 BookSense model, joins it and rebuilds itself into each project: a wall you can throw
 things at, 42 documents that turn their backs, a galaxy of books, a paper screen, an
-audience, a staircase. Then the plane lands and unfolds for the visitor's own idea.
+audience that stands up, a staircase. Then the plane lands and unfolds for the visitor's own idea.
 
 ## Change something
 
 There is no build step. Edit a file, commit, and GitHub Pages publishes it.
 
-If you change `styles.css` or anything in `js/`, raise every `?v=4` in `index.html` and
+If you change `styles.css` or anything in `js/`, raise every `?v=5` in `index.html` and
 `about.html` to the next number. Returning visitors then get the new files at once.
 
 | To change | Edit |

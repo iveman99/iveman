@@ -19,9 +19,10 @@ const railLinks = [...rail.children];
 // ---- captions for the folds, and the launch
 const steps = $$('.steps li'), live = $('.live'), fold = $('#fold');
 const windows = [[.02, .2], [.24, .4], [.44, .57], [.6, .75]]; // share of the fold section each caption owns
-let foldTop = 0, foldLen = 1, footTop = Infinity, marks = [];
+let foldTop = 0, foldLen = 1, roomTop = 0, roomLen = 1, footTop = Infinity, marks = [];
 function measure() {
   foldTop = fold.offsetTop; foldLen = fold.offsetHeight - innerHeight;
+  roomTop = $('#room').offsetTop; roomLen = $('#room').offsetHeight - innerHeight;
   footTop = $('#ask-ai').offsetTop;
   marks = stops.map(([id]) => document.getElementById(id).offsetTop);
 }
@@ -42,6 +43,7 @@ function onScroll(y, alt) {
   });
   const g = ease((p - .84) / .13);
   live.style.opacity = Math.min(ease((p - .84) / .05), 1);
+  speech(y);
   live.style.fontStretch = 50 + g * 88 + '%';
   document.body.dataset.tone = alt > .085 || y > footTop - 44 ? 'sky' : 'desk';
   let k = 0; marks.forEach((m, i) => { if (y >= m - innerHeight * .5) k = i; });
@@ -50,6 +52,18 @@ function onScroll(y, alt) {
   }
 }
 
+// ---- the mic: first he says what he does, then he asks the room a question, and it gets up
+const say1 = $('#say1'), say2 = $('#say2'); let handUp = false, swarm = null;
+function speech(y) {
+  const p = clamp((y - roomTop) / roomLen), a = 1 - ease((p - .3) / .1), b = ease((p - .42) / .1);
+  for (const [el, o] of [[say1, a], [say2, b]]) { el.style.opacity = o; el.style.visibility = o > .01 ? 'visible' : 'hidden'; el.style.translate = reduced ? '' : `0 ${((1 - o) * (el === say1 ? -26 : 26)).toFixed(1)}px`; }
+  if (swarm) swarm.st.cheer = handUp ? 1 : ease((p - .5) / .42);
+}
+$('#hand').addEventListener('click', () => {
+  handUp = true; swarm?.ovation(); $('#hand').hidden = true; $('#tell').hidden = false;
+  $('#seen').textContent = 'I see you, front row.'; $('#tell').focus({ preventScroll: true });
+});
+
 // ---- scene
 let scene = null;
 try {
@@ -57,7 +71,7 @@ try {
 } catch (err) {
   document.documentElement.classList.add('no-gl'); $('#sky').remove();
 }
-const swarm = scene?.swarm || null;
+swarm = scene?.swarm || null;
 accessDemo(swarm); bookDemo(swarm); cheatDemo(swarm); recorderDemo(swarm);
 measure();
 if (scene) {
