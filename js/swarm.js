@@ -155,7 +155,7 @@ export function createSwarm(scene, camera, { reduced }) {
     // every book, placed by how readers rated it. Neighbours in space are neighbours in taste.
     galaxy(i, b) {
       const m = st.map; if (!m) return dust(i);
-      const r = Math.min(b.w, b.h) * 1.02, x0 = m[i * 3], y0 = m[i * 3 + 1], z0 = m[i * 3 + 2];
+      const r = Math.min(b.w, b.h) * (b.phone ? .92 : 1.02), x0 = m[i * 3], y0 = m[i * 3 + 1], z0 = m[i * 3 + 2];
       const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cx = Math.cos(st.pitch), sx = Math.sin(st.pitch);
       const x = x0 * cy + z0 * sy, z1 = -x0 * sy + z0 * cy, y = y0 * cx - z1 * sx, z = y0 * sx + z1 * cx, me = i === st.pick, nb = st.near.includes(i);
       const s = r * (me ? .064 : nb ? .046 : .021);

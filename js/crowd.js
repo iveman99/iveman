@@ -27,7 +27,7 @@ export function createCrowd(canvas, { reduced }) {
         line.push({ k, x, r: r * (.93 + rnd() * .14), y: H - row.y * sink * V + (rnd() - .5) * r * .7, head: Math.floor(rnd() * 6), side: rnd() < .5 ? -1 : 1, a: rnd(), b: rnd(),
           holds: q < .56 ? 'hand' : q < .74 && k < 3 ? 'phone' : q < .87 ? 'plane' : 'both', wait: Math.abs(x / W - stage) * .55 + rnd() * .3 });
       }
-      if (k === 3) { const me = line.reduce((a, b) => Math.abs(a.x / W - seat) < Math.abs(b.x / W - seat) ? a : b); me.you = true; me.head = 0; me.holds = 'hand'; me.side = 1; me.b = .6; me.a = .5; line.push(...line.splice(line.indexOf(me), 1)); } // drawn last, so nobody covers that hand
+      if (k === 3) { const off = p => Math.abs(p.x / W - seat) + (p.x + p.r * 2.9 > W ? 9 : 0), me = line.reduce((a, b) => off(a) < off(b) ? a : b); me.you = true; me.head = 0; me.holds = 'hand'; me.side = 1; me.b = .6; me.a = .5; line.push(...line.splice(line.indexOf(me), 1)); } // drawn last, so nobody covers that hand
       people.push(line);
     });
     draw();

@@ -12,7 +12,7 @@ audience that stands up, a staircase. Then the plane lands and unfolds for the v
 
 There is no build step. Edit a file, commit, and GitHub Pages publishes it.
 
-If you change `styles.css` or anything in `js/`, raise every `?v=7` in `index.html` and
+If you change `styles.css` or anything in `js/`, raise every `?v=8` in `index.html` and
 `about.html` to the next number. Returning visitors then get the new files at once.
 
 | To change | Edit |

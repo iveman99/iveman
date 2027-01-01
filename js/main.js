@@ -27,6 +27,7 @@ function measure() {
   footTop = $('#ask-ai').offsetTop;
   marks = stops.map(([id]) => document.getElementById(id).offsetTop);
 }
+const menuLinks = $$('.bar nav a');
 let shownStop = -1, lastY = 0;
 // The menu steps aside while you scroll down through the work, and returns when you scroll up.
 function menu(y) {
@@ -50,6 +51,8 @@ function onScroll(y, alt) {
   let k = 0; marks.forEach((m, i) => { if (y >= m - innerHeight * .5) k = i; });
   if (k !== shownStop) {
     shownStop = k; railLinks.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const id = stops[k][0], here = ['enigma', 'cheat', 'gpt', 'books', 'icap', 'more'].includes(id) ? 'enigma' : ['room', 'path', 'plus'].includes(id) ? 'path' : id;
+    menuLinks.forEach(a => a.hash === '#' + here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
 }
 
