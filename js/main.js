@@ -191,3 +191,11 @@ $$('[data-brief]').forEach(b => b.addEventListener('click', () => { brief.showMo
 $('#close').addEventListener('click', () => brief.close());
 $('#toWrite').addEventListener('click', () => { brief.close(); $('#write').scrollIntoView(); });
 brief.addEventListener('click', e => { if (e.target === brief) brief.close(); });
+
+// ---- a link straight to a section: line it up again once the fonts have settled the page
+const aim = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if (aim) {
+  let moved = false; for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  const line = () => { if (!moved) aim.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  document.fonts.ready.then(() => requestAnimationFrame(line)); addEventListener('load', () => setTimeout(line, 120));
+}

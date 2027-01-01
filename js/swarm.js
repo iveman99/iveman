@@ -185,15 +185,15 @@ export function createSwarm(scene, camera, { reduced }) {
     // While he speaks the sheets wait below the window. As hands go up, a few planes leave the
     // audience (see crowd.js); st.cheerAt is the moment everyone throws theirs at once.
     room(i, b) {
-      const wide = HH * aspect, t = time - st.cheerAt - B[i] * .7; let x = (A[i] * 2 - 1) * wide * 1.05, z = -1.5 - D[i] * 4, y = -HH * 1.3 * (1 - z / 12), m = .25 + D[i] * .3, rz = 0;
+      const wide = HH * aspect, t = time - st.cheerAt - B[i] * .7; let x = (A[i] * 2 - 1) * wide * 1.05, z = -1.5 - D[i] * 4, y = -HH * 1.3 * (1 - z / 12), m = .25 + D[i] * .3, rz = 0, s = 0;   // s = 0: folded away until it is thrown
       if (t > 0 && t < 3.4) {
-        const h = t / 3.4, dir = A[i] < .5 ? -1 : 1, rise = Math.sin(Math.min(1, h * 1.15) * Math.PI * .9); x += dir * h * (1 + E[i]) * 1.6; y = -HH * .75 + rise * HH * (.7 + 1.15 * E[i]) * (b.phone ? .78 : 1);
+        s = 1; const h = t / 3.4, dir = A[i] < .5 ? -1 : 1, rise = Math.sin(Math.min(1, h * 1.15) * Math.PI * .9); x += dir * h * (1 + E[i]) * 1.6; y = -HH * .75 + rise * HH * (.7 + 1.15 * E[i]) * (b.phone ? .78 : 1);
         rz = -dir * lerp(.25, 2.1, h); m = b.phone ? .68 : x > 0 ? .55 : .12;
       } else if (i < 64 && !reduced) {
         const h = (time * (.07 + .05 * B[i]) + D[i]) % 1, dir = i % 2 ? 1 : -1, go = st.cheer > A[i] * .8 + .2 ? 1 : 0;
-        if (go) { x = (A[i] * 2 - 1) * wide + dir * h * 2.4; y = lerp(-HH * .9, HH * 1.3, h); rz = -dir * .55; m = .5; z = -3 - D[i] * 3; if (h < .03 || h > .97) o.hard = false; }
+        if (go) { s = 1; x = (A[i] * 2 - 1) * wide + dir * h * 2.4; y = lerp(-HH * .9, HH * 1.3, h); rz = -dir * .55; m = .5; z = -3 - D[i] * 3; if (h < .03 || h > .97) o.hard = false; }
       }
-      put(x, y, z, .06, .15, 1, i % 11 ? (i % 3 ? WHITE : ICE) : RED, i % 11 ? m : m * .5); turn(-.38, .42, rz + Math.sin(time * 2 + i) * .08);
+      put(x, y, z, .06 * s, .15 * s, 1, i % 11 ? (i % 3 ? WHITE : ICE) : RED, i % 11 ? m : m * .5); turn(-.38, .42, rz + Math.sin(time * 2 + i) * .08);
     },
     plusone(i, b) {
       plusShape ||= lettering(['+1'], '"Instrument Sans", sans-serif', 700, 'normal');
